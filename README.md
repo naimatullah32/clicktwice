@@ -172,7 +172,7 @@ Both handled double clicks, slow replies and refreshes well. NodeBB's limit of o
 - A pass is not a proof. Timing differs on every computer, and only the button you name is tested.
 - Other people or jobs writing to the same database during a run can cause wrong results. Use `--ignore` for noisy tables.
 - Actions sent over WebSocket can't be delayed or lost, so `slow-network` and `lost-reply` are skipped.
-- Tested on Linux with Chrome. Windows and macOS should work but have not been tried.
+- The tests run on Linux, Windows and macOS with Chrome. The MongoDB and PostgreSQL checks run on Linux only.
 
 ## Alternatives
 
