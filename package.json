@@ -1,0 +1,22 @@
+{
+  "name": "clicktwice",
+  "version": "0.1.0",
+  "description": "Find double orders before your users do. Clicks your button like an impatient user in a real browser and checks the database for duplicates.",
+  "type": "module",
+  "bin": { "clicktwice": "src/cli.js" },
+  "exports": { ".": "./src/index.js", "./guard": "./src/guard.js" },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=20.19" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node examples/express-shop/demo.js"
+  },
+  "keywords": ["double-submit", "double-click", "duplicate-orders", "duplicate-payment", "duplicate-submission", "idempotency", "race-condition", "form-submission", "e2e-testing", "playwright", "mongodb", "postgresql", "express", "nodejs", "cli"],
+  "author": "Niamat Ullah (https://github.com/naimatullah32)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/naimatullah32/clicktwice.git" },
+  "bugs": "https://github.com/naimatullah32/clicktwice/issues",
+  "homepage": "https://github.com/naimatullah32/clicktwice#readme",
+  "dependencies": { "mongodb": "^7.0.0", "pg": "^8.16.0", "playwright-core": "^1.57.0" },
+  "devDependencies": { "express": "^5.0.0" }
+}

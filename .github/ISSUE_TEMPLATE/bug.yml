@@ -1,0 +1,14 @@
+name: Wrong result or bug
+description: clicktwice missed a duplicate, reported a wrong one, or crashed
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Paste the output. Remove passwords from database addresses. }
+    validations: { required: true }
+  - type: textarea
+    id: page
+    attributes: { label: How does the button save?, description: "For example: fetch, a classic form, a Next.js server action" }
+  - type: input
+    id: versions
+    attributes: { label: "clicktwice, Node.js, database and operating system versions" }
