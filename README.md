@@ -1,34 +1,51 @@
-<div align="center">
-
-# clicktwice
-
-**Find double orders before your users do.**
-
-Clicks your button like an impatient user in a real browser, then checks your database for duplicates.
-
-[![test](https://github.com/naimatullah32/clicktwice/actions/workflows/test.yml/badge.svg)](https://github.com/naimatullah32/clicktwice/actions/workflows/test.yml)
-[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node.js 20.19 or newer](https://img.shields.io/badge/node-%3E%3D20.19-339933.svg?logo=nodedotjs&logoColor=white)](#quick-start)
-
-[Quick start](#quick-start) · [What it tries](#what-it-tries) · [Fix it](#fix-it) · [Real apps](#tested-on-real-apps) · [Limits](#limits) · [Alternatives](#alternatives)
-
-</div>
+<p align="center"><img src="assets/logo.svg" alt="clicktwice logo" width="88"></p>
+<h1 align="center">clicktwice</h1>
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_start-1a1a1a?style=for-the-badge" alt="Quick start"></a>
+  <a href="docs/real-apps.md"><img src="https://img.shields.io/badge/Real_app_tests-1a1a1a?style=for-the-badge" alt="Real app tests"></a>
+  <a href="#fix-it"><img src="https://img.shields.io/badge/Fix_it-1a1a1a?style=for-the-badge" alt="Fix it"></a>
+  <a href="#command-reference"><img src="https://img.shields.io/badge/Commands-1a1a1a?style=for-the-badge" alt="Commands"></a>
+</p>
+<p align="center">
+  <strong>Find double orders before your users do.</strong><br>
+  Clicks your button like an impatient user in a real browser, then checks your database for duplicates.
+</p>
+<p align="center">
+  <a href="https://github.com/naimatullah32/clicktwice/actions/workflows/test.yml"><img src="https://github.com/naimatullah32/clicktwice/actions/workflows/test.yml/badge.svg" alt="test status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/node-%3E%3D20.19-339933.svg?logo=nodedotjs&logoColor=white" alt="Node.js 20.19 or newer">
+  <img src="https://img.shields.io/badge/MongoDB-supported-47A248.svg?logo=mongodb&logoColor=white" alt="MongoDB supported">
+  <img src="https://img.shields.io/badge/PostgreSQL-supported-4169E1.svg?logo=postgresql&logoColor=white" alt="PostgreSQL supported">
+</p>
 
 ---
 
-A customer presses **Place order**. The order is saved, but their mobile connection drops before the reply arrives. The page says "Please try again", so they do. Now there are two orders.
+A customer presses **Place order**. The order is saved, but their connection drops before the reply arrives. The page says "Please try again", so they do. Now there are two orders.
 
-Disabling the button does not stop this. This shop disables its button:
+<p align="center"><img src="assets/lost-reply.svg" width="640" alt="The first order is saved, the reply is lost, the customer tries again and a second order is saved"></p>
 
-```text
-  One normal click saves: orders +1
+Disabling the button does not stop this. The demo shop disables its button, and still saves two orders until the guard is added:
 
-  OK         double click
-  OK         slow reply, user clicks again
-  DUPLICATE  reply lost after saving, user tries again
-             orders: 2 instead of 1
-             sent: POST /orders, POST /orders
-  OK         page refreshed after saving
+<p align="center"><img src="assets/demo.svg" width="680" alt="Demo output: without the guard, a lost reply saves two orders. With the guard, every scenario saves one"></p>
+
+## Why clicktwice?
+
+| | Clicking by hand | Counting requests in a test | **clicktwice** |
+| --- | --- | --- | --- |
+| Double click | Yes | Yes | **Yes** |
+| Reply lost after the order was saved | Very hard to do | Only if you build it | **Yes** |
+| Looks at what was really saved | If you check the database | No | **Yes** |
+| Finds the table by itself | No | No | **Yes** |
+
+## See it work in one minute
+
+You need Git, Node.js 20.19 or newer and Google Chrome. No database needed.
+
+```bash
+git clone https://github.com/naimatullah32/clicktwice
+cd clicktwice
+npm install
+npm run demo
 ```
 
 ## Quick start
@@ -43,6 +60,8 @@ npx clicktwice http://localhost:3000/checkout \
   --fill "#name=Ali {id}" \
   --db mongodb://localhost:27017/shop
 ```
+
+On Windows, write the command on one line without the `\` signs.
 
 PostgreSQL works too: `--db postgres://localhost:5432/shop`.
 
@@ -118,7 +137,24 @@ Know these before you use it:
 - With more than one server, share the memory: `guard({ user, store: mongoStore(db.collection('replies')) })`. Import `mongoStore` from the same place. It stores replies in that collection until the window ends.
 - To compare something else than the body, for example for file uploads, pass `key: (req) => ...`.
 
-See both versions side by side: `git clone` this repository, then `npm install` and `npm run demo`.
+The code of both demo shops is in [`examples/express-shop`](examples/express-shop).
+
+## Command reference
+
+| Option | What it does |
+| --- | --- |
+| `--click <selector>` | The button to press, such as `#pay` or `text=Place order` |
+| `--db <address>` | Address of your local MongoDB or PostgreSQL test database |
+| `--fill <selector=value>` | Fills a field first. Repeatable. `{id}` becomes a new value every try |
+| `--before-retry <selector>` | Clicks this before trying again, to close an error popup |
+| `--scenario <name>` | Runs only this scenario. Repeatable |
+| `--request <text>` | Only looks at requests whose address contains this text |
+| `--ignore <table>` | Leaves out a table or collection. Repeatable |
+| `--storage-state <file>` | Playwright login state, for pages behind a login |
+| `--config <file>` | Reads everything from a file |
+| `--headed` | Shows the browser while it works |
+| `--json` | Prints the result as JSON |
+| `--allow-remote` | Allows an app or database on another computer |
 
 ## Tested on real apps
 
